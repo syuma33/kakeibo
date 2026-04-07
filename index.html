@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <title>家計簿</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4da3ff">
+</head>
+
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <span class="title">家計簿</span>
+    </header>
+
+    <!-- Apple風メニュー -->
+    <div id="menuOverlay" class="overlay hidden"></div>
+    <nav id="menu" class="menu hidden">
+        <ul>
+            <li data-page="input">入力</li>
+            <li data-page="summary">集計</li>
+        </ul>
+    </nav>
+
+    <!-- 入力ページ -->
+    <main id="inputPage" class="page page-active">
+        <div class="card">
+            <input id="amount" type="number" placeholder="金額 (例: 1200)" />
+            <input id="content" type="text" placeholder="内容 (例: コンビニ昼飯)" />
+            <div id="autoCategory" class="category">自動分類：―</div>
+            <button id="save">保存</button>
+        </div>
+
+        <div id="list"></div>
+    </main>
+
+    <!-- 集計ページ -->
+    <main id="summaryPage" class="page">
+        <div id="chartWrapper">
+            <canvas id="chart"></canvas>
+        </div>
+        <div id="summary"></div>
+    </main>
+
+    <script src="app.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("sw.js");
+        }
+    </script>
+
+</body>
+</html>
